@@ -12,17 +12,40 @@
       overflow: hidden;
       background: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .help-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .help-bar a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
     }
     iframe {
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
+      flex: 1;
       border: 0;
       display: block;
     }
   </style>
 </head>
 <body>
+  <div class="help-bar">
+    <span>Seeing a Google Drive error? Open this link in an <strong>Incognito / Private tab</strong>.</span>
+    <a id="directLink" href="https://script.google.com/macros/s/AKfycbya2l89axntAdW53JpRaCCZKUtDoqnyP34VYpTY4j-7GXSlj23dPVtCnZ3zMhFTQq0zKA/exec" target="_blank" rel="noopener">Open Direct ↗</a>
+  </div>
+
   <iframe
     id="portalFrame"
     src="https://script.google.com/macros/s/AKfycbya2l89axntAdW53JpRaCCZKUtDoqnyP34VYpTY4j-7GXSlj23dPVtCnZ3zMhFTQq0zKA/exec"
@@ -31,11 +54,11 @@
   </iframe>
 
   <script>
-    // Preserves query params like ?page=admin automatically if needed
     const params = window.location.search;
     if (params) {
-      document.getElementById('portalFrame').src =
-        "https://script.google.com/macros/s/AKfycbya2l89axntAdW53JpRaCCZKUtDoqnyP34VYpTY4j-7GXSlj23dPVtCnZ3zMhFTQq0zKA/exec" + params;
+      const target = "https://script.google.com/macros/s/AKfycbya2l89axntAdW53JpRaCCZKUtDoqnyP34VYpTY4j-7GXSlj23dPVtCnZ3zMhFTQq0zKA/exec" + params;
+      document.getElementById('portalFrame').src = target;
+      document.getElementById('directLink').href = target;
     }
   </script>
 </body>
